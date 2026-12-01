@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Developer Portfolio
 
-## Getting Started
+Modern Dark Minimalist Developer Portfolio built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**, structured with **Clean Architecture** and bilingual **Thai / English (TH/EN)** support.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Modern Dark Minimalist UI** with instant Dark / Light mode toggle (Dark default, zero theme flash).
+- **Bilingual TH / EN** switcher across all navigation, sections, projects, case studies, and resume.
+- **Filterable & Searchable Projects Showcase** with bespoke SVG preview art, Quick Preview Modal, and dedicated `/projects/[slug]` Case Study pages.
+- **Categorized Tech Stack**, **Experience & Education Timeline**, and **Contact Section** (one-click email copy + validated form).
+- **Printable Bilingual Resume** at `/resume` optimized for A4 PDF export (`Print / Save PDF`).
+
+## Architecture
+
+```text
+src/
+├── domain/          # Pure TypeScript entities, validation & segregated ports (no framework imports)
+├── application/     # Use cases: getPortfolioOverview, filterProjects, getProjectDetail
+├── infrastructure/  # Content data, static repository adapters, and TH/EN UI dictionary
+├── presentation/    # React context, sections, modals, case study & resume views
+└── app/             # Next.js App Router pages (/, /projects/[slug], /resume)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Customizing Your Content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All personal info, projects, skills, work experience, and education live in one file:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [`src/infrastructure/data/portfolio-content.ts`](src/infrastructure/data/portfolio-content.ts)
 
-## Learn More
+Update `DEVELOPER_PROFILE`, `PORTFOLIO_PROJECTS`, `SKILL_GROUPS`, `WORK_EXPERIENCES`, and `EDUCATION_HISTORY` with your own details.
 
-To learn more about Next.js, take a look at the following resources:
+## Development & Verification
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev       # Start local dev server at http://localhost:3000
+npm test          # Run Vitest domain & use-case unit tests
+npm run typecheck # Run TypeScript type checker
+npm run lint      # Run ESLint
+npm run build     # Build production bundle
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Vercel (Recommended)**: Push to GitHub and import the repository in Vercel — zero extra configuration required.
+- **Static Hosting**: `next.config.ts` already configures `images: { unoptimized: true }`. You can add `output: 'export'` if deploying purely static files.

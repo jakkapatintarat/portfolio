@@ -42,5 +42,15 @@ npm run build     # Build production bundle
 
 ## Deployment
 
-- **Vercel (Recommended)**: Push to GitHub and import the repository in Vercel — zero extra configuration required.
-- **Static Hosting**: `next.config.ts` already configures `images: { unoptimized: true }`. You can add `output: 'export'` if deploying purely static files.
+### GitHub Pages (Configured)
+
+This repository includes [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) for automatic static deployment (`output: "export"`) on every push to `main`:
+
+1. Open your GitHub repository **Settings → Pages**.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Push to `main` (or run the workflow manually from the **Actions** tab) to deploy to `https://jakkapatintarat.github.io/portfolio/`.
+
+### Vercel / Other Static Hosts
+
+- **Static export**: Run `npm run build` to generate the static site inside `out/`.
+- **Vercel**: Import the repository in Vercel or remove `output: "export"` if using Node/Edge server features.

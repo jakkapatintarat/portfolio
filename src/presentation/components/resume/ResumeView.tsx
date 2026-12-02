@@ -20,7 +20,7 @@ export function ResumeView({ overview }: ResumeViewProps) {
       <div className="mx-auto mb-6 flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 print:hidden">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-white/10 dark:bg-[#111114] dark:text-zinc-200 dark:hover:border-white/20"
+          className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-white/10 dark:bg-[#111114] dark:text-zinc-200 dark:hover:border-white/20 dark:hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           {t.resume.backToPortfolio}

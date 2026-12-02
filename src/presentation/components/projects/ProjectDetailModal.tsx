@@ -172,7 +172,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-xs font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-white/12 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-white/20"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-xs font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-white/12 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-white/20 dark:hover:bg-zinc-800"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 {t.projects.liveDemo}
@@ -183,7 +183,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 href={project.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-xs font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-white/12 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-white/20"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-xs font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-white/12 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-white/20 dark:hover:bg-zinc-800"
               >
                 <SocialIcon platform="github" className="h-3.5 w-3.5" />
                 {t.projects.sourceCode}

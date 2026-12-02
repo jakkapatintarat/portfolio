@@ -22,6 +22,9 @@ const INITIAL_DRAFT: ContactDraft = {
   message: '',
 };
 
+const FIELD_INPUT_CLASS =
+  'mt-1.5 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-emerald-400 dark:focus:bg-zinc-950';
+
 export function ContactSection({ profile }: ContactSectionProps) {
   const { t } = usePreferences();
   const [draft, setDraft] = useState<ContactDraft>(INITIAL_DRAFT);
@@ -98,7 +101,7 @@ export function ContactSection({ profile }: ContactSectionProps) {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 dark:border-white/10 dark:bg-zinc-800 dark:text-zinc-200"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 dark:border-white/10 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:border-white/20 dark:hover:bg-zinc-700"
                 >
                   {copied ? (
                     <>
@@ -162,7 +165,7 @@ export function ContactSection({ profile }: ContactSectionProps) {
                           setSubmitted(false);
                           setDraft(INITIAL_DRAFT);
                         }}
-                        className="mt-4 inline-flex items-center rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-xs font-medium text-zinc-800 hover:bg-zinc-50 dark:border-white/15 dark:bg-zinc-900 dark:text-zinc-200"
+                        className="mt-4 inline-flex items-center rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-xs font-medium text-zinc-800 hover:bg-zinc-50 dark:border-white/15 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
                       >
                         {t.contact.sendAnother}
                       </button>
@@ -185,7 +188,7 @@ export function ContactSection({ profile }: ContactSectionProps) {
                         value={draft.name}
                         onChange={(e) => updateField('name', e.target.value)}
                         placeholder={t.contact.namePlaceholder}
-                        className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-emerald-400"
+                        className={FIELD_INPUT_CLASS}
                       />
                       {errors.name && (
                         <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -207,7 +210,7 @@ export function ContactSection({ profile }: ContactSectionProps) {
                         value={draft.email}
                         onChange={(e) => updateField('email', e.target.value)}
                         placeholder={t.contact.emailPlaceholder}
-                        className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-emerald-400"
+                        className={FIELD_INPUT_CLASS}
                       />
                       {errors.email && (
                         <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -230,7 +233,7 @@ export function ContactSection({ profile }: ContactSectionProps) {
                       value={draft.subject}
                       onChange={(e) => updateField('subject', e.target.value)}
                       placeholder={t.contact.subjectPlaceholder}
-                      className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-emerald-400"
+                      className={FIELD_INPUT_CLASS}
                     />
                     {errors.subject && (
                       <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -252,7 +255,7 @@ export function ContactSection({ profile }: ContactSectionProps) {
                       value={draft.message}
                       onChange={(e) => updateField('message', e.target.value)}
                       placeholder={t.contact.messagePlaceholder}
-                      className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-emerald-400"
+                      className={FIELD_INPUT_CLASS}
                     />
                     {errors.message && (
                       <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
